@@ -15,7 +15,6 @@
   --bg:var(--ivory);--ink:var(--crimson);--muted:#790b13b8;--card:#fff8ee;--line:#790b1333;--accent:var(--crimson);
   box-sizing:border-box;
 }
-:root[data-theme="dark"]{--bg:var(--crimson);--ink:var(--ivory);--muted:#fff0dcb3;--card:#fff0dc0f;--line:#fff0dc33;--accent:var(--ivory)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:hidden;transition:background .5s,color .5s;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -77,10 +76,11 @@ body.open header{color:var(--ivory);background:none;border:0;transform:none}
 .feats small{display:block;color:#fff0dcb3;font-size:.72rem}
 @media(max-width:1000px){.hero-art{width:70vw;right:50%;transform:translateX(50%);opacity:.85}.hero::after{right:50%;transform:translate(50%,-35%);width:90vw}.feats{display:none}}
 
-/* sections */
+/* sections: all cream, thin line between them */
+section+section{border-top:1px solid var(--line)}
 section{padding:7rem 5vw;max-width:1200px;margin:0 auto}
-.band{background:var(--crimson);color:var(--ivory);max-width:none;--muted:#fff0dcb3;--line:#fff0dc33;--card:#fff0dc0f;--accent:var(--ivory);--ink:var(--ivory)}
-.band>.in{max-width:1200px;margin:0 auto}
+.band{max-width:none}
+.in{max-width:1200px;margin:0 auto}
 .kicker{display:flex;align-items:center;gap:.8rem;margin:0 0 .8rem;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
 .kicker::after{content:"";width:60px;height:1px;background:currentColor}
 h2{font-size:clamp(2.8rem,8vw,6rem);margin-bottom:1.5rem;max-width:14ch}
@@ -94,7 +94,6 @@ h2{font-size:clamp(2.8rem,8vw,6rem);margin-bottom:1.5rem;max-width:14ch}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
 .chips li{border:1px solid var(--line);border-radius:99px;padding:.25rem .85rem;font-size:.9rem;transition:background .3s,color .3s,transform .3s}
 .chips li:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
-.band .chips li:hover{color:var(--crimson)}
 .stats{display:flex;flex-wrap:wrap;gap:2rem 4rem;margin:2.5rem 0 0}
 .stats b{display:block;font:400 clamp(3rem,8vw,5.5rem)/1 var(--display)}
 .stats span{color:var(--muted);font-size:.95rem}
@@ -111,10 +110,8 @@ h2{font-size:clamp(2.8rem,8vw,6rem);margin-bottom:1.5rem;max-width:14ch}
 
 /* contact */
 .links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.band .btn.main{background:var(--ivory);color:var(--crimson);border-color:var(--ivory)}
-.band .btn:hover{background:var(--ivory);color:var(--crimson)}
-section:not(.band) .btn.main{background:var(--ink);color:var(--bg)}
-section:not(.band) .btn:hover{background:var(--ink);color:var(--bg)}
+section .btn.main{background:var(--ink);color:var(--bg)}
+section .btn:hover{background:var(--ink);color:var(--bg)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:2rem 5vw 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 
 /* motion */
@@ -139,7 +136,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;paddin
     <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#activities">Activities</a><a href="#contact">Contact</a>
   </nav>
   <div class="hbtns">
-    <button class="pill" id="theme" type="button" aria-label="Switch colour theme">Theme</button>
     <button class="pill" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
 </header>
@@ -177,7 +173,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;paddin
   </div>
 </section>
 
-<section id="skills" class="band">
+<section id="skills">
   <div class="in">
     <p class="kicker reveal">Skills</p>
     <h2 class="reveal">Technical skills</h2>
@@ -199,7 +195,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;paddin
   <div class="btns reveal" style="margin-top:2rem"><a class="btn main" href="https://github.com/chinmayiharivalada" target="_blank" rel="noopener">Browse my code on GitHub ↗</a></div>
 </section>
 
-<section id="education" class="band">
+<section id="education">
   <div class="in">
     <p class="kicker reveal">Education</p>
     <h2 class="reveal">My academic journey</h2>
@@ -226,7 +222,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;paddin
   </div>
 </section>
 
-<section id="contact" class="band">
+<section id="contact">
   <div class="in">
     <p class="kicker reveal">Contact</p>
     <h2 class="reveal">Have an idea? Let’s talk.</h2>
@@ -295,10 +291,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;paddin
     e.preventDefault();go(id);
   });
   addEventListener('popstate',function(){var id=location.hash.slice(1)||'home';if(NAMES[id]){jump(id)}});
-
-  // theme
-  var root=document.documentElement,dark=false;
-  document.getElementById('theme').addEventListener('click',function(){dark=!dark;root.setAttribute('data-theme',dark?'dark':'light')});
 
   // mobile menu
   var mb=document.getElementById('menu');
